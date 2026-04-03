@@ -1,0 +1,414 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[czech]{babel}
+
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+
+\usepackage{amsfonts,amsmath}
+\usepackage{booktabs}
+\usepackage{calc}
+\usepackage{caption}
+\usepackage{csquotes}
+\usepackage{etoolbox}
+\usepackage{float}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{pdfpages}
+\usepackage{setspace}
+\usepackage{subcaption}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[
+  backend=biber,
+  style=authoryear,
+  sorting=nyt,
+  giveninits=true,
+  uniquename=init,
+  maxcitenames=2
+]{biblatex}
+
+\geometry{
+  verbose,
+  tmargin=4cm,
+  bmargin=3cm,
+  lmargin=2.5cm,
+  rmargin=2.5cm,
+  footskip=24pt
+}
+
+\setcounter{secnumdepth}{3}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8\baselineskip}
+
+\newcommand{\tacrlogo}{resources/zprávy/za 2025/logo_TACR_zakl.pdf}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\begin{picture}(0,0)
+\put(0,0){\includegraphics[width=2cm]{\tacrlogo}}
+\end{picture}}
+
+\newcommand{\obraz}[1]{(viz obr.~\ref{#1})}
+\newcommand{\tabul}[1]{(viz tab.~\ref{#1})}
+\newcommand{\pozn}[1]{(viz odst.~\ref{#1})}
+\newcommand{\todo}[1]{{\color{red}#1}}
+
+\def\UNIT#1#2{\ifstrempty{#2}{}{\ifstrequal{#2}{1}{\mathrm{#1}}{\mathrm{#1}^{#2}}}}
+\def\units#1#2#3{\ifstrempty{#1#2#3}{$[-]$}{$[ \UNIT{kg}{#1}\UNIT{m}{#2}\UNIT{s}{#3} ]$}}
+\def\unitss#1#2#3{\ifstrempty{#1#2#3}{$-$}{$ \UNIT{kg}{#1}\UNIT{m}{#2}\UNIT{s}{#3} $}}
+
+\def\abs#1{\lvert#1\rvert}
+\def\argdot{{\hspace{0.18em}\cdot\hspace{0.18em}}}
+\def\bb{\vc b}
+\def\d{\mathrm{d}}
+\def\D{{\tn D}}
+\def\div{\operatorname{div}}
+\def\grad{\nabla}
+\def\jmp#1{[#1]}
+\def\n{\vc n}
+\def\nn{\vc n}
+\def\prtl{\partial}
+\def\R{\mathbb R}
+\def\Real{\mathbb R}
+\def\sc#1#2{\left(#1,#2\right)}
+\def\th{\vartheta}
+\def\tn#1{{\mathbb{#1}}}
+\def\vc#1{\mathbf{\boldsymbol{#1}}}
+\def\E{{\mathsf E}}
+\def\avg#1{\langle#1\rangle}
+\def\var#1{\llangle#1\rrangle}
+\def\Var{\mathop{\rm Var}}
+\def\Cov{\mathop{\rm Cov}}
+\def\vl{{\vc\lambda}}
+\def\estvl{{\vc{\hat\lambda}}}
+\def\estrho{\hat\rho}
+\def\vmu{\vc\mu}
+\def\estvmu{{\vc{\hat\mu}}}
+\def\vphi{\vc\phi}
+
+\addbibresource{zprava.bib}
+
+\begin{document}
+\begin{onehalfspacing}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+    \includegraphics[width=2cm]{\tacrlogo}
+
+    \vspace{4cm}
+    {\centering
+      {\LARGE\bfseries Systém pro kontinuální monitoring vadózní zóny\\
+      a predikci hladiny vody v hlubokých kolektorech\\
+      --- Souhrnná výzkumná zpráva\par}
+    }
+
+    \vspace{2.2cm}
+    {\Large
+      {\noindent Číslo projektu: SS06010280\par}
+      \vspace{2ex}
+      {\noindent Předkládají:\par
+      \-\hspace{2ex} organizace: {\bfseries Technická univerzita v Liberci}\\
+      \-\hspace{2ex} řešitel: {\bfseries doc. Mgr. Jan Březina, Ph.D.}\\
+      \-\hspace{2ex} organizace: {\bfseries Česká geologická služba}\\
+      \-\hspace{2ex} spoluřešitel: {\bfseries Mgr. Ondřej Nol}\par}
+    }
+
+    \vfill
+    {\large Liberec, 2026\par}
+\end{titlepage}
+\clearpage
+\hypersetup{pageanchor=true}
+
+\tableofcontents
+\clearpage
+
+\section{Úvod}
+% AGENT: cíle zprávy a její stručný přehled s odkazy na sekce
+
+\section{Hydrologická motivace projektu}
+
+% AGENT: použít text ČGS, navrhnout jeho členění, porovnat s přihláškou a případně přidat jednu podsekci s motivacemi projektu , které nejsou v textu ČGS
+% jenom jedna se
+Tato sekce má převzít hlavní motivaci projektu z projektové přihlášky a
+zároveň stručně vysvětlit, proč je integrovaný systém monitoringu vadózní
+zóny a predikce hladin podzemní vody relevantní pro potřeby MŽP. Výsledný
+text má být stručný, věcný a má čtenáře dovést k tomu, jaký problém byl v
+projektu řešen a proč bylo nutné propojit terénní měření, meteorologická
+data, povrchový model a hluboký hydrogeologický model.
+
+\subsection{Motivace podle přihlášky}
+% AGENT: pouze motivace z přihlášky, které nepokrývý hydrologický text ČGS
+
+%\subsection{Stručné shrnutí dosažených výsledků}
+%Zrušeno, pokryje úvod
+
+%\subsection{Přínos pro resortní praxi}
+% Zrušeno, pokryto v kapitole o aplikaci na budoucí lokality
+%Zde bude krátké vysvětlení, jak lze výsledný systém použít jako podklad pro
+%monitoring, interpretaci infiltrace a přenos na další lokality.
+
+\section{Průběh řešení projektu}
+% AGENT: rozsah max 6 str včetně obrázků
+% vysvětlit snahu instalovat nekontaktní EM měření vlhkosti v hluboké 
+% vadózní zóně pro lepší kalibraci hlubokého modelu
+% odklad cíle pro přílišnou náročnost vývoje čidla ve větší škále
+% Zaměření na predikční SW systém.
+Tato sekce shrne hlavní práce provedené během řešení projektu v členění,
+které bude srozumitelné pro neprogramátorského čtenáře, ale neztratí
+technickou přesnost. V textu bude vhodné průběžně odkazovat na podrobnější
+popisy v následujících sekcích.
+
+\subsection{Terénní a laboratorní práce}
+
+Sem patří instalace, servis a kalibrace profilových sond, provoz
+meteostanice a laboratorní experimenty na koloně.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.62\linewidth]{fig/uhelna_meteo_mapa.pdf}
+    \includegraphics[width=0.28\linewidth]{fig/meteo_stozar.pdf}
+    \caption{Pracovní výběr podkladů k terénní části: situace měřicí lokality v Uhelné a schéma stožáru meteostanice.}
+    \label{fig:terenni-prace}
+\end{figure}
+
+\subsection{Vývoj softwaru a datové infrastruktury}
+
+Sem patří sběr meteorologických dat, organizace měřených a simulovaných
+dat, vývoj datových schémat a souvisejících služeb.
+
+\subsection{Numerické modelování a integrace}
+
+Sem patří 1D povrchový model, asimilace dat pomocí Kalmánova filtru,
+hluboký model vadózní zóny a jejich propojení.
+
+\subsection{Příspěvek České geologické služby}
+
+Zde bude shrnut výběr informací z podkladu ČGS, zejména vrtné práce,
+monitoring hladin podzemních vod a tvorba geologického modelu.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.8\linewidth]{fig/seznam_vrtu.png}
+    \caption{Pracovní podklad k části ČGS: přehled vrtů a monitorovacích bodů využitelných pro integrovaný popis lokality.}
+    \label{fig:seznam-vrtu}
+\end{figure}
+
+\section{Rešerše podobných řešení}
+% AGENT: proveď vlastní rešerši, přidej reference do bib souboru
+% včetně klikatelných URL (ideálně ve formě DOI).
+% nečlenit na podkapitoly, ale zajímají nás jen publikace kombinující
+% a) povrchový a hluboký model (zde očekávám řadu publikací, vybrat jen klíčové) b) povrchový model vsaku do půdy asimilovanývůči profilovým měřením (vím minimálně o jedné publikaci) c) Reference nebo jejich neexistence o pokusech integrovat insitu profilové měření + asimilaci + hluboký model (nevím o publikacích) 
+Tato sekce bude oproti průběžným zprávám nová a musí být kompaktní, ale
+věcně podložená. Nemá jít o obecný přehled hydrologie, ale o cílenou
+rešerši blízkou tomu, co projekt skutečně spojuje: profilové měření půdní
+vlhkosti, meteorologická vstupní data, Richardsovu rovnici, asimilaci dat a
+napojení na hlubší hydrogeologický model.
+
+\subsection{Monitoring půdní vlhkosti a infiltrace}
+
+Zde bude srovnání přístupů založených na profilových sondách a jejich roli
+v odhadu infiltrace.
+
+\subsection{Povrchový model založený na Richardsově rovnici}
+
+Zde bude stručně popsáno, proč je pro projekt vhodný fyzikálně založený
+přístup a v čem je relevantní použití ParFlow a případně CLM
+\cite{ParFlow_MaxwellCondonKollet2015,CLM5_Lawrence2019}.
+
+\subsection{Asimilace dat a Kalmánův filtr}
+
+Zde bude vysvětleno, proč je nutná korekce modelu na základě měřených dat a
+jakou roli má Kalmánův filtr v projektu.
+
+\subsection{Vazba na hluboký model a predikci hladin}
+
+Zde bude zarámována návaznost infiltračního toku na hlubší model a predikci
+hladiny podzemní vody.
+
+\todo{Doplnit výběr konkrétních citačních zdrojů pro tuto sekci.}
+
+\section{Vlastnosti výsledku: software HLAVO a funkční vzorek integrace}
+%AGENT: zatím zde skončit a dále neřešit
+Tato sekce má být jádrem zprávy a současně má částečně fungovat jako český
+rámcový návod k použití systému HLAVO. Text proto nemá být jen seznamem
+komponent, ale i vysvětlením jejich role, vstupů, výstupů a vazeb.
+
+\subsection{Síť měření vlhkosti}
+
+Zde bude stručně popsána použitá měřicí technika, rozmístění profilů a typ
+výstupních dat. Ve větším detailu je potřeba rozepsat praktické otázky
+instalace, napájení, servisu a dlouhodobého provozu sítě profilových měření,
+protože tyto informace nejsou plně popsány v technické softwarové
+dokumentaci.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.58\linewidth]{fig/uhelna_sondy.png}
+    \includegraphics[width=0.34\linewidth]{fig/instalace_site.png}
+    \caption{Pracovní výběr k popisu sítě měření vlhkosti: rozmístění profilových sond a detail instalace v terénu.}
+    \label{fig:sit-vlhkosti}
+\end{figure}
+
+\subsection{Automatický sběr meteorologických dat}
+
+Zde bude popsán sběr dat z veřejných zdrojů a jejich role pro výpočet
+evapotranspirace a povrchového modelu.
+
+\subsection{Organizace a ukládání dat}
+
+Zde bude vysvětlena role datových schémat, knihovny \texttt{zarr-fuse},
+využití \texttt{xarray} a formátu ZARR
+\cite{Xarray_HoyerHamman2017,ZarrPython_Zenodo2025}. Pro detailní technické
+informace bude možné odkázat na repozitář HLAVO \cite{HLAVO_GitHub}.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.95\linewidth]{fig/zarr_fuse_ingress.pdf}
+    \caption{Pracovní schéma datového toku: sběr, konverze a ukládání dat v infrastruktuře HLAVO.}
+    \label{fig:zarr-ingress}
+\end{figure}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.72\linewidth]{fig/hlavo_example.pdf}
+    \caption{Pracovní ukázka struktury datasetu, která může doprovodit stručný popis datových schémat a vazby na repozitář HLAVO.}
+    \label{fig:hlavo-example}
+\end{figure}
+
+\subsection{Kalmánův filtr a povrchový model}
+
+Zde bude popsáno propojení Richardsova modelu, meteorologických vstupů a
+asimilace měření vlhkosti. Vhodné je zachovat věcnou úroveň podobnou zprávě
+za rok 2025.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.88\linewidth]{fig/kalman_kolona.pdf}
+    \caption{Pracovní obrázek k části o asimilaci dat: ukázka aplikace 1D modelu s Kalmánovým filtrem na datech z kolony.}
+    \label{fig:kalman-kolona}
+\end{figure}
+
+\subsection{Hluboký model vadózní zóny}
+
+Zde bude popsána konstrukce hlubokého modelu z GIS podkladů a jeho role v
+predikci hladin podzemní vody. Pro základní rámec lze odkázat na MODFLOW 6
+\cite{MODFLOW6_Framework_Hughes2017}.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.95\linewidth]{fig/layers_large_domain.png}
+    \caption{Pracovní obrázek k hlubokému modelu: vrstvy a rozsah modelované oblasti odvozené z GIS podkladů.}
+    \label{fig:deep-model}
+\end{figure}
+
+\subsection{Integrovaný výpočetní systém}
+
+Zde bude popsáno, jak na sebe navazují měření, datové úložiště, povrchový
+model a hluboký model. Důležité je oddělit to, co je plně funkční, od toho,
+co je ve stavu prototypu nebo částečné integrace.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.95\linewidth]{fig/dashboard.png}
+    \caption{Pracovní ukázka vizualizační vrstvy systému HLAVO pro měřená a simulovaná data.}
+    \label{fig:dashboard}
+\end{figure}
+
+\section{Aplikace na lokalitu Uhelná}
+
+Tato sekce bude hlavní případovou studií. Je vhodné ji vystavět tak, aby na
+jednom místě shrnula vstupní data, konfiguraci systému pro lokalitu Uhelná a
+praktické zkušenosti z nasazení.
+
+\subsection{Meteodata a jejich zdroje}
+
+Zde bude uvedeno, jaké meteorologické zdroje byly použity, jak jsou do
+systému přiváděny a jaké mají časové a věcné pokrytí.
+
+\subsection{Síť profilových měření}
+
+Zde bude popsáno rozmístění sond, typy sond, způsob instalace a praktické
+poznatky z provozu a údržby.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.92\linewidth]{fig/cgs_monitoring_uhelna_chmu.png}
+    \caption{Pracovní podklad pro aplikaci na Uhelnou: přehled monitoringu hladin podzemních vod a vazba na meteorologické podklady.}
+    \label{fig:cgs-monitoring-uhelna}
+\end{figure}
+
+\subsection{Příprava modelu z GIS dat}
+
+Zde bude vysvětlena role vrstev dodaných ČGS, jejich zpracování a převod do
+výpočetní podoby.
+
+\subsection{Hladiny podzemních vod a kalibrace}
+
+Zde bude popsáno, která data o hladinách podzemních vod byla k dispozici,
+jak sloužila nebo budou sloužit pro kalibraci a jaká omezení z toho plynou.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.92\linewidth]{fig/cgs_monitoring_uhelna_chmu_5x.png}
+    \caption{Pracovní detail k části o kalibraci hlubokého modelu na lokalitě Uhelná.}
+    \label{fig:cgs-monitoring-uhelna-detail}
+\end{figure}
+
+\subsection{Ukázka současného použití systému}
+
+Zde je prostor pro jednu až dvě reprezentativní ukázky datového toku,
+vizualizace nebo výsledku modelování pro lokalitu Uhelná.
+
+\section{Aplikace na jinou lokalitu}
+
+Tato sekce má vysvětlit přenositelnost výsledku mimo Uhelnou. Má jít o
+obecný popis kroků pro zatím neupřesněnou lokalitu v prostředí České
+křídové tabule. Měla by jasně říci, co lze přenastavit snadno a co je
+hlavním omezujícím faktorem.
+
+\subsection{Snadno přenositelné části systému}
+
+Sem patří zejména konfigurace zdrojů meteorologických dat, datová schémata a
+postupy pro sběr a zobrazení dat.
+
+\subsection{Podmínky pro nové profilové měření}
+
+Zde bude popsáno, jak závisí návrh měřicí sítě na typu povrchu, půdy a
+praktických možnostech instalace.
+
+\subsection{Požadavky na geologické a hydrogeologické podklady}
+
+Zde bude vysvětleno, že hlavní překážkou přenosu systému není samotný
+software, ale spolehlivá znalost geologie a dat pro kalibraci hlubokého
+modelu.
+
+\subsection{Doporučený postup nasazení}
+
+Zde vznikne stručný návod, v jakém pořadí postupovat při aplikaci systému na
+novou lokalitu.
+
+\section{Závěr}
+
+Závěr má shrnout, co projekt skutečně přinesl z pohledu metodiky,
+softwarového řešení, terénního ověření a připravenosti pro další použití.
+Současně je vhodné otevřeně uvést, které části systému byly dotaženy do
+prakticky použitelné podoby a které zůstávají podmíněny doplněním dat nebo
+další kalibrací.
+
+V závěru bude také vhodné explicitně oddělit:
+
+\begin{itemize}
+    \item přínosy projektu pro MŽP a aplikační praxi,
+    \item technické limity současného řešení,
+    \item doporučení pro další nasazení nebo navazující vývoj.
+\end{itemize}
+
+\printbibliography[heading=bibintoc,title={Použitá literatura}]
+
+\end{onehalfspacing}
+\end{document}

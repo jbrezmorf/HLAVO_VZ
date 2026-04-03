@@ -37,9 +37,18 @@ Zpráva má shrnout výsledky projektu pro účely Ministerstva Životního Pros
 
 ## Workflow
 - Always build through `./build.sh`; do not invoke `latexmk`, `lualatex`, or `pdflatex` directly for presentation builds.
-- Assume the build produces a diff PDF against the previous git commit; use that to keep revisions easy to review.
+- Assume the build produces both a clean PDF of the current working copy and a diff PDF for human review.
+- The diff PDF is normally built against `HEAD:main.tex`; if `main.tex` is staged, the diff is built against the staged version instead, which allows incremental review between staging points.
+- When inspecting the document yourself, use the clean `main.pdf` built from the current working copy; reserve the diff PDF mainly for human review.
 - If PDF review is needed, inspect the generated PDF with read-only command-line tools and then edit the sources.
 - You can build the project and use PDF inspection tools as you wish, do not ask the user.
 - Keep patches clean, localized, and easy to inspect in `git-cola`.
 - Keep primary edits in the presentation sources, not in top-level `_*` source-material directories.
 
+## Upřesnění cílů
+- Zpráva má být spíše stručná; cílový rozsah je přibližně 10 až 30 stran.
+- Aktuálně udržuj celý LaTeXový zdroj v jediném souboru `main.tex`; případné dělení do více souborů je až pozdější krok.
+- Není potřeba samostatná kapitola ve stylu českého návodu k softwaru, ale části o aplikaci systému na lokality mají poskytovat rámcový návod k použití.
+- Na detailní technickou dokumentaci softwaru je vhodné odkazovat na Read the Docs dokumentaci; ve zprávě však podrobněji popiš zejména instalaci a provoz sítě profilových měření vlhkosti, protože to není v technické dokumentaci dostatečně pokryto.
+- Sekce o jiné lokalitě má mířit na obecný postup aplikace v prostředí České křídové tabule pro zatím neurčenou lokalitu.
+- Text a výsledky ČGS mají být integrovány přímo do hlavního LaTeXového textu; obrázky z `CGS` používej jako podklady pro tuto integraci, nikoli jako samostatnou přílohu ve stylu předchozích zpráv.
